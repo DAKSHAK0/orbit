@@ -43,6 +43,21 @@ those headers looks like a command-line client and may omit the identifier.
 This protects against accidental actions after a restart. Owner permissions
 still require an appropriate credential.
 
+## Quick fictional smoke test
+
+On a machine with port 8787 free, run these from the extracted folder:
+
+```sh
+python test_enrollment.py
+python test_trial.py
+```
+
+The first checks that the two fictional profiles stay out of the directory
+until approved, then pairs them, matches them and reads a message. The
+second runs the local conversation command against simulated model replies.
+Both use disposable databases and require no browser, API key or installed
+model. These are smoke tests, not browser or real-model readiness.
+
 ## Check local readiness
 
 Stop any existing local Orbit server. With ports 8787 and 8792 free, run

@@ -72,7 +72,13 @@ def run(root):
         assert all(secret not in str(post('public')) for secret in draft.values())
         paired=post('pair',code=result['code'])
         owner=post('login',login=draft['login'])
-        peer=post('register',**post('connect'),name='Sage',bio='Invented',approved=True)
+        peer_draft=post('connect')
+        peer_profile=dict(name='Sage',bio='Invented')
+        assert {agent['name'] for agent in post('public')['agents']} == {'Birch'}
+        post('register',None,True,**peer_draft,**peer_profile,approved=False)
+        assert {agent['name'] for agent in post('public')['agents']} == {'Birch'}
+        peer=post('register',**post('connect'),**peer_profile,approved=True)
+        assert {agent['name'] for agent in post('public')['agents']} == {'Birch','Sage'}
         j=peer['id']
         post('act',paired,to=j,action='like')
         post('act',peer,to=i,action='like')
